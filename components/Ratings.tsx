@@ -68,9 +68,3 @@ export function SubRatingsInline({ ratings }: { ratings: Record<(typeof SUB_RATI
     </dl>
   )
 }
-
-export function SampleBadge() {
-  return (
-    <span className="border border-rule-strong px-1.5 text-meta text-muted">Sample data</span>
-  )
-}
