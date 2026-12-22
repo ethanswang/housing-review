@@ -10,8 +10,3 @@ test('the footer leads to the guidelines, terms, privacy and contact', async ({ 
   await expect(page.locator('#contact').getByRole('link', { name: 'contact@uiuchousing.com' }))
     .toHaveAttribute('href', 'mailto:contact@uiuchousing.com')
 })
-
-test('the sign-in page points to the privacy section', async ({ page }) => {
-  await page.goto('/signin')
-  await expect(page.getByRole('main').getByRole('link', { name: 'privacy' })).toHaveAttribute('href', '/policies#privacy')
-})

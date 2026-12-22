@@ -3,9 +3,8 @@
 import Link from 'next/link'
 
 /**
- * Shown when a page fails to render — in practice, when the database cannot be
- * reached. Next 16 passes `retry`, which re-fetches the segment; `reset` would
- * re-render without fetching again, which cannot fix a failed query.
+ * Shown when a page fails to render. Next 16 passes `retry`, which re-fetches the segment; `reset` would
+ * only re-render what the browser already has.
  *
  * In production `error.message` is a generic string and `digest` matches the
  * server log line, so the digest is the useful thing to show.
@@ -21,8 +20,7 @@ export default function Error({
     <div className="mx-auto max-w-2xl px-4 py-16 md:px-6">
       <h1 className="text-heading font-semibold">This page couldn&rsquo;t load.</h1>
       <p className="mt-2 text-body text-ink-soft">
-        Usually that means the reviews database didn&rsquo;t answer in time. Trying again often
-        works.
+        Something went wrong on the site&rsquo;s side. Trying again often works.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <button

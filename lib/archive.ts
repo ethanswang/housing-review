@@ -17,8 +17,8 @@ import type {
   SortKey,
 } from './types'
 
-type ArchivedReview = Omit<Review, 'id' | 'is_sample'> & { property: string }
-type ArchivedProperty = Omit<PropertyWithStats, 'id' | 'company' | 'averages' | 'reviewCount'> & {
+type ArchivedReview = Review & { property: string }
+type ArchivedProperty = Omit<PropertyWithStats, 'company' | 'averages' | 'reviewCount'> & {
   company: string | null
   /** `listed` is in the directory, `search_only` needs a search, `hidden` has only its own page. */
   visibility: 'listed' | 'search_only' | 'hidden'
@@ -44,7 +44,6 @@ const properties = (data.properties as ArchivedProperty[]).map(({ visibility, co
   const own = reviews.filter((r) => r.property === property.slug)
   const stats: PropertyWithStats = {
     ...property,
-    id: property.slug,
     company: company ? (companies.get(company) ?? null) : null,
     averages: average(own),
     reviewCount: own.length,
@@ -87,13 +86,18 @@ export function listProperties(
   }
 }
 
+/** Every building and company with a page, for building the pages ahead of time. */
+export const allSlugs = {
+  properties: properties.map(({ stats }) => stats.slug),
+  companies: data.companies.map((company) => company.slug),
+}
+
 export function getPropertyBySlug(slug: string): PropertyDetail | null {
   const property = properties.find(({ stats }) => stats.slug === slug)
   if (!property) return null
   const own = reviews
     .filter((r) => r.property === slug)
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
-    .map((r) => ({ ...r, id: r.created_at, is_sample: false }))
   return { ...property.stats, reviews: own }
 }
 
