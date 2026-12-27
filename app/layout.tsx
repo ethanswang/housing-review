@@ -12,9 +12,6 @@ export const metadata: Metadata = {
   title: 'UIUC Housing Review — apartment reviews by Illinois students',
   description:
     'An archived, student-run housing review site for the University of Illinois: Champaign-Urbana apartments and management companies, rated on maintenance, communication, and value.',
-  // Kept out of search results: an archive of mostly unreviewed buildings is
-  // not what someone searching for an address needs.
-  robots: { index: false, follow: false },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
