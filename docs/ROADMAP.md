@@ -1,5 +1,8 @@
 # Roadmap
 
+> **Historical.** The site has been a read-only archive since December 2026, so none of this will
+> be built. It is kept as a record of what was planned.
+
 Optional work after launch, roughly in order of value. None of it is needed for the site to
 run. Each item says why it is worth doing and what it involves, so it can be picked up on its
 own.

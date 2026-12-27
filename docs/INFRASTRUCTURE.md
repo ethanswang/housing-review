@@ -3,16 +3,9 @@
 The API runs on AWS. The frontend stays on Vercel. Everything here is OpenTofu/Terraform in
 `infra/`, applied by hand — there is no automated deploy pipeline yet.
 
-> **Status: applied and serving.** The stack is running in `us-east-2`: EC2 `t4g.micro` with
-> the container, RDS PostgreSQL 17.9 (encrypted, private, one-day backups), and the schema
-> migrated. `/healthz`, `/api/properties` and `/api/companies` answer, writes refuse
-> unauthenticated callers, and logs reach CloudWatch. `/readyz` is answered 404 from outside on
-> purpose (see *When something is wrong*).
->
-> The database holds the live site's data: buildings imported from public data and the
-> catalog (see [DATABASE.md](DATABASE.md#loading-the-property-list)), and students' reviews.
-> Never seed it: the seed truncates every table, and `scripts/guard.mjs` refuses any non-local
-> host for that reason. Run `infra/export-db.sh` before any write.
+> **Historical.** The site has been a read-only archive since December 2026. This describes the
+> live system as it was; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
 
 ## Shape
 
