@@ -1,5 +1,9 @@
 # Contributing
 
+> **Historical.** The site has been a read-only archive since December 2026. This describes how
+> changes were made while it was live; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 Thanks for working on UIUC Housing Review. This covers how changes get made here; the
 [README](README.md) covers running it, and [`docs/`](docs/) covers how each part works.
 

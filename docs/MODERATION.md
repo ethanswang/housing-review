@@ -1,5 +1,9 @@
 # Moderation
 
+> **Historical.** The site has been a read-only archive since December 2026. This describes the
+> live system as it was; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 Reviews go live as soon as a signed-in student posts them. Readers who are signed in can report a
 review; a report hides nothing by itself. It waits for a moderator, who decides with the
 operator tool below. There is no moderation page on the site on purpose: the API's own database

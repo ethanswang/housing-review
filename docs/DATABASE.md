@@ -1,5 +1,9 @@
 # Database
 
+> **Historical.** The site has been a read-only archive since December 2026. This describes the
+> live system as it was; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 PostgreSQL 17. The schema lives in `server/migrations/` and is applied with
 [node-pg-migrate](https://github.com/salsita/node-pg-migrate). Every change to the database
 is a migration file in that directory — there is no hand-edited schema script, and nothing

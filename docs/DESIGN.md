@@ -1,5 +1,9 @@
 # Design
 
+> The visual system here still applies. The sign-in, posting and reporting screens it describes went
+> when the site became a read-only archive in December 2026; they are at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 The visual system and page layouts for the site: type, colour, the rating display, and how each
 page is laid out on a phone and on desktop. Implemented in #25 and kept current since; §7 records
 what #25 itself changed. §8 lists where the build departed from the first draft, and why.

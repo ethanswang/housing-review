@@ -1,5 +1,9 @@
 # Running the API
 
+> **Historical.** The site has been a read-only archive since December 2026. This describes the
+> live system as it was; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 The API is a Fastify service in `server/`, and the only thing that touches its database. The
 website reads and posts through it (`lib/queries.ts`); Supabase is used only for sign-in.
 

@@ -1,5 +1,9 @@
 # API reference
 
+> **Historical.** The site has been a read-only archive since December 2026. This describes the
+> live system as it was; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 Every route the API serves, at `https://api.uiuchousing.com` (locally `http://localhost:3001`).
 For running it, configuration, authentication and rate limiting, see [API.md](API.md). Routes
 are defined in `server/src/routes/`, and the response types below are the ones exported from

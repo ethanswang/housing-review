@@ -1,5 +1,9 @@
 # Leaving AWS
 
+> **Historical.** The site has been a read-only archive since December 2026. This describes the
+> live system as it was; the code it refers to is at
+> [`full-stack-final`](https://github.com/ethanswang/housing-review/tree/full-stack-final).
+
 The AWS stack runs on free-plan credits. When they run out, the plan ends rather than
 billing, and the account is closed unless it is upgraded — taking the database, and every RDS
 snapshot, with it. This is how to move off before that happens, with no application code
