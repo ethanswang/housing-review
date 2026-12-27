@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Public_Sans } from 'next/font/google'
-import { AccountNav } from '@/components/AccountNav'
 import './globals.css'
 
 const body = Public_Sans({
@@ -10,12 +9,11 @@ const body = Public_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'UIUC Housing Review — honest apartment reviews by Illinois students',
+  title: 'UIUC Housing Review — apartment reviews by Illinois students',
   description:
-    'A free, student-run housing review site for the University of Illinois. Compare Champaign-Urbana apartments and management companies on maintenance, communication, and value.',
-  // Kept out of search results until a few real reviews are up, so search
-  // engines don't index a directory of empty building pages. Then remove this
-  // block (docs/ROADMAP.md).
+    'An archived, student-run housing review site for the University of Illinois: Champaign-Urbana apartments and management companies, rated on maintenance, communication, and value.',
+  // Kept out of search results: an archive of mostly unreviewed buildings is
+  // not what someone searching for an address needs.
   robots: { index: false, follow: false },
 }
 
@@ -30,9 +28,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <div className="flex flex-wrap items-baseline gap-x-6">
               <p className="pb-1 text-meta text-muted">
-                Student-run · Not affiliated with UIUC or any landlord
+                Archived student project · Not affiliated with UIUC or any landlord
               </p>
-              <AccountNav />
+              <Link href="/about" className="flex min-h-11 items-center text-meta font-semibold underline">
+                About this project
+              </Link>
             </div>
           </div>
         </header>
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="mt-16 border-t border-rule">
           <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
             <p className="max-w-2xl text-meta text-ink-soft">
-              Reviews are written by students and reflect their own experiences.
+              Reviews were written by students and reflect their own experiences. The site no longer takes new ones.
             </p>
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-meta text-muted">
               <span>Built for the r/UIUC community</span>

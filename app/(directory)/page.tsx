@@ -4,11 +4,7 @@ import { Pagination } from '@/components/Pagination'
 import { PropertyRow } from '@/components/PropertyRow'
 import { SearchBox } from '@/components/SearchBox'
 import { buildQuery, hasActiveFilters, PAGE_SIZE, pageQuery, parseFilters, parsePage, type RawSearchParams } from '@/lib/filters'
-import { getFilterOptions, listProperties } from '@/lib/queries'
-
-// Reviews change whenever someone submits one, so the directory is rendered per
-// request rather than prerendered at build time.
-export const dynamic = 'force-dynamic'
+import { getFilterOptions, listProperties } from '@/lib/archive'
 
 export default async function DirectoryPage({
   searchParams,
@@ -20,10 +16,8 @@ export default async function DirectoryPage({
   const filters = parseFilters(params)
   const page = parsePage(params)
 
-  const [{ properties, total, totalPages }, options] = await Promise.all([
-    listProperties(filters, page, PAGE_SIZE),
-    getFilterOptions(),
-  ])
+  const { properties, total, totalPages } = listProperties(filters, page, PAGE_SIZE)
+  const options = getFilterOptions()
   const first = (page - 1) * PAGE_SIZE + 1
 
   // "Clear filters" keeps the chosen sort, matching the rail's "Clear all".
@@ -36,8 +30,8 @@ export default async function DirectoryPage({
           Apartment reviews from Illinois students
         </h1>
         <p className="mt-2 text-body text-ink-soft">
-          Every review is from a verified @illinois.edu student. Champaign–Urbana buildings, scored
-          on maintenance, communication, and value.
+          Champaign–Urbana buildings, scored on maintenance, communication, and value by verified
+          @illinois.edu students. This is an archive: the site no longer takes new reviews.
         </p>
 
         <div className="mt-6">
@@ -90,7 +84,7 @@ export default async function DirectoryPage({
             <>
               <ul>
                 {properties.map((property) => (
-                  <PropertyRow key={property.id} property={property} />
+                  <PropertyRow key={property.slug} property={property} />
                 ))}
               </ul>
               <Pagination filters={filters} page={page} totalPages={totalPages} />

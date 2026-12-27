@@ -15,13 +15,13 @@ test.describe('filters write to the URL', () => {
   test('two quick ticks on a slow network keep both', async ({ page }) => {
     await gotoHydrated(page, '/')
     await slowNetwork(page, 1500)
-    await rail(page).getByLabel('JSM').click()
-    await rail(page).getByLabel('Roland Realty').click()
+    await rail(page).getByLabel('Asset Living').click()
+    await rail(page).getByLabel('Bankier Apartments').click()
     // Shown at once, before the server answers...
-    await expect(rail(page).getByLabel('JSM')).toBeChecked()
-    await expect(rail(page).getByLabel('Roland Realty')).toBeChecked()
+    await expect(rail(page).getByLabel('Asset Living')).toBeChecked()
+    await expect(rail(page).getByLabel('Bankier Apartments')).toBeChecked()
     // ...and neither overwrites the other once it does.
-    await expect.poll(() => query(page), { timeout: 20_000 }).toBe('?company=jsm,roland-realty')
+    await expect.poll(() => query(page), { timeout: 20_000 }).toBe('?company=asset-living,bankier-apartments')
   })
 
   test('the rent slider applies from input events alone, as assistive technology sends them', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('filters write to the URL', () => {
     await gotoHydrated(page, '/')
     await railSlider(page).focus()
     for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowLeft')
-    await expect.poll(() => query(page)).toBe('?maxRent=1500')
+    await expect.poll(() => query(page)).toBe('?maxRent=4350')
   })
 })
 
@@ -111,10 +111,10 @@ test.describe('a slider change waiting out its pause', () => {
 
 test.describe('search', () => {
   test('matches name or address, and treats wildcards and commas literally', async ({ page }) => {
-    await gotoHydrated(page, '/?q=Green')
-    expect(await resultCount(page)).toBe(5)
-    await gotoHydrated(page, '/?q=E%20Green%20St%2C%20Champaign')
-    expect(await resultCount(page)).toBe(3)
+    await gotoHydrated(page, '/?q=latitude')
+    expect(await resultCount(page)).toBe(2)
+    await gotoHydrated(page, '/?q=708%20S%20Sixth%20St%2C%20Champaign')
+    expect(await resultCount(page)).toBe(1)
     for (const literal of ['%25', '_', 'Gr%25en', 'Gr_en']) {
       await gotoHydrated(page, `/?q=${literal}`)
       expect(await resultCount(page), literal).toBe(0)
