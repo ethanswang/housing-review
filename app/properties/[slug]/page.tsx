@@ -3,30 +3,21 @@ import { checkSlug } from '@/lib/slug'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { RatingSummary } from '@/components/Ratings'
 import { ReviewCard } from '@/components/ReviewCard'
-import { ReviewForm } from '@/components/ReviewForm'
-import { accessToken, currentUser } from '@/lib/auth'
 import { bedroomList, rentRange, sizeLabel } from '@/lib/format'
-import { getMyReview, getPropertyBySlug } from '@/lib/queries'
+import { allSlugs, getPropertyBySlug } from '@/lib/archive'
 
-export const dynamic = 'force-dynamic'
+export const generateStaticParams = () => allSlugs.properties.map((slug) => ({ slug }))
 
 export default async function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
   // `params` is a promise in Next 16; the slug is the URL segment, matched
-  // against the `slug` column by getPropertyBySlug.
+  // by getPropertyBySlug.
   const { slug } = await params
   const check = checkSlug(slug)
   if ('redirectTo' in check) permanentRedirect(`/properties/${check.redirectTo}`)
   if ('notFound' in check) notFound()
-  const [property, user] = await Promise.all([getPropertyBySlug(slug), currentUser()])
+  const property = getPropertyBySlug(slug)
 
   if (!property) notFound()
-
-  // One review per student per building: someone who has one sees it
-  // acknowledged instead of a form the API would refuse.
-  const token = user ? await accessToken() : null
-  const myReview = token ? await getMyReview(property.slug, token) : null
-
-  const sampleCount = property.reviews.filter((r) => r.is_sample).length
 
   const hasReviews = property.reviewCount > 0
 
@@ -88,31 +79,9 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
         className="mt-6 border-y border-rule py-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-8 lg:self-start lg:border lg:bg-surface lg:p-6"
       >
         {hasReviews ? (
-          <>
-            <RatingSummary averages={property.averages} reviewCount={property.reviewCount} />
-            {!myReview && (
-              <a
-                href="#write-review"
-                className="press mt-6 flex h-11 w-full items-center justify-center border border-rule-strong bg-surface text-body font-semibold hover:border-ink"
-              >
-                Write a review
-              </a>
-            )}
-          </>
-        ) : myReview ? (
-          // Their review exists but is not shown: a moderator has hidden it.
-          <p className="text-title font-semibold text-balance">No published reviews yet.</p>
+          <RatingSummary averages={property.averages} reviewCount={property.reviewCount} />
         ) : (
-          <>
-            <p className="text-title font-semibold text-balance">No reviews yet.</p>
-            {!user && <p className="mt-1 text-meta text-muted">Sign in with your Illinois email to add one.</p>}
-            <a
-              href="#write-review"
-              className="press mt-4 flex h-12 w-full items-center justify-center bg-accent text-body font-semibold text-surface hover:bg-accent-dark"
-            >
-              Write the first review
-            </a>
-          </>
+          <p className="text-title font-semibold text-balance">No reviews.</p>
         )}
       </aside>
 
@@ -134,7 +103,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
         )}
         {missing.length > 0 && (
           <p className="mt-3 text-meta text-muted">
-            {sentence(missing)} {missing.length === 1 ? 'is' : 'are'} not listed for this building yet.
+            {sentence(missing)} {missing.length === 1 ? 'is' : 'are'} not listed for this building.
           </p>
         )}
 
@@ -146,51 +115,13 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
               </h2>
               <p className="text-meta text-muted">Newest first</p>
             </div>
-            {sampleCount > 0 && (
-              <p className="mt-1 text-meta text-muted">
-                {sampleCount} sample {sampleCount === 1 ? 'entry' : 'entries'} for demonstration
-              </p>
-            )}
             <div className="mt-4">
               {property.reviews.map((review) => (
-                <ReviewCard
-                  key={review.id}
-                  review={review}
-                  report={{ signedIn: Boolean(user), signInHref: `/signin?next=${encodeURIComponent(`/properties/${property.slug}#reviews-heading`)}` }}
-                />
+                <ReviewCard key={review.created_at} review={review} />
               ))}
             </div>
           </section>
         )}
-
-        <section id="write-review" className="mt-10 scroll-mt-4 border-t border-ink pt-6">
-          <h2 className="text-title font-semibold">{myReview ? 'Your review' : 'Write a review'}</h2>
-          {!myReview && <p className="mt-1 text-meta text-muted">Posted anonymously</p>}
-          <div className="mt-6">
-            {myReview ? (
-              <div role="status">
-                <p className="text-body font-semibold">You have reviewed this building.</p>
-                <p className="mt-1 text-body text-ink-soft">
-                  {myReview.status === 'hidden'
-                    ? 'A moderator hid your review after it was reported, so it is not shown to others.'
-                    : 'It is shown with the other reviews above. Each student can review a building once.'}
-                </p>
-              </div>
-            ) : user ? (
-              <ReviewForm slug={property.slug} />
-            ) : (
-              <p className="text-body">
-                <Link
-                  href={`/signin?next=${encodeURIComponent(`/properties/${property.slug}#write-review`)}`}
-                  className="font-semibold underline"
-                >
-                  Sign in with your @illinois.edu email
-                </Link>{' '}
-                to write a review. Your address is never shown with it.
-              </p>
-            )}
-          </div>
-        </section>
       </div>
     </div>
   )

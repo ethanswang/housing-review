@@ -4,19 +4,16 @@ export type Company = {
 }
 
 export type Review = {
-  id: string
   maintenance: number
   communication: number
   value: number
   overall: number
   body: string
   lease_term: string
-  is_sample: boolean
   created_at: string
 }
 
 export type Property = {
-  id: string
   name: string
   slug: string
   address: string

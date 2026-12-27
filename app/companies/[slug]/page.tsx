@@ -3,16 +3,16 @@ import { checkSlug } from '@/lib/slug'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { PropertyRow } from '@/components/PropertyRow'
 import { RatingSummary } from '@/components/Ratings'
-import { getCompanyBySlug } from '@/lib/queries'
+import { allSlugs, getCompanyBySlug } from '@/lib/archive'
 
-export const dynamic = 'force-dynamic'
+export const generateStaticParams = () => allSlugs.companies.map((slug) => ({ slug }))
 
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const check = checkSlug(slug)
   if ('redirectTo' in check) permanentRedirect(`/companies/${check.redirectTo}`)
   if ('notFound' in check) notFound()
-  const company = await getCompanyBySlug(slug)
+  const company = getCompanyBySlug(slug)
 
   if (!company) notFound()
 
@@ -36,7 +36,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
             </p>
           </>
         ) : (
-          <p className="text-title font-semibold">No reviews yet for this company.</p>
+          <p className="text-title font-semibold">No reviews for this company.</p>
         )}
       </aside>
 
@@ -47,7 +47,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         </h2>
         <ul>
           {company.properties.map((property) => (
-            <PropertyRow key={property.id} property={property} headingLevel={3} />
+            <PropertyRow key={property.slug} property={property} headingLevel={3} />
           ))}
         </ul>
       </section>
